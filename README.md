@@ -17,6 +17,6 @@ you would get odometry raw data.
 
 copy udev rule
 ```
-sudo cp ~/ros2_ws/src/odometory_plugins/udev/60-odometry.rules /etc/udev/rules.d/60-odometry.rules
+sudo cp ~/ros2_ws/src/odometry_plugins/udev/60-odometry.rules /etc/udev/rules.d/60-odometry.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
