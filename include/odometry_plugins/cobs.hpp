@@ -1,10 +1,11 @@
 #include <cstdint>
+#include <stdexcept>
 #include <vector>
 
 namespace cobs
 {
     //you should output buffer size is 2 + input buffer size.
-    inline void encode(const uint8_t data[], uint8_t return_data[],std::size_t data_size){
+    inline void encode_innner(const uint8_t data[], uint8_t return_data[],std::size_t data_size){
         int zero_index = data_size + 1;//this is return_data index
         return_data[zero_index] = 0x00;
         for(int i = data_size; i >0; i--){
@@ -20,15 +21,15 @@ namespace cobs
 
     inline std::vector<uint8_t> encode(const std::vector<uint8_t> data){
         std::vector<uint8_t> return_data(data.size() + 2);
-        encode(data.data(), return_data.data(), data.size());
+        encode_innner(data.data(), return_data.data(), data.size());
         return return_data;
     }
 
 
     //Consistent Overhead Byte Suffiing
-    //data_size is data array size
-    //return data array size should be data_size - 2
-    inline void decode(const uint8_t data[], uint8_t return_data[], int data_size){
+    //data_size is size of `data`
+    // the size of return_data should be larger than or equal to `data_size` - 2
+    inline void decode_inner(const uint8_t data[], uint8_t return_data[], int data_size){
         uint8_t zero_index = data[0];
         //i is data index
         //and lastdata (data_size - 1)-1 is 0x00
@@ -44,8 +45,11 @@ namespace cobs
     }
 
     inline std::vector<uint8_t> decode(const std::vector<uint8_t> data){
+        if(data.size() < 2) {
+            throw std::runtime_error{"data is too short. it's length should be longer than or equal to 2."};
+        }
         std::vector<uint8_t> return_data(data.size() - 2);
-        decode(data.data(), return_data.data(), data.size());
+        decode_inner(data.data(), return_data.data(), data.size());
         return return_data;
     }   
 } // namespace cobs
