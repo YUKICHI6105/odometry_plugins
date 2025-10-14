@@ -28,8 +28,9 @@ endif()
 
 
 add_library(odometry_bridge SHARED
-src/odometry_bridge.cpp
-  src/as_plugin.cpp)
+  src/odometry_bridge.cpp
+  src/as_plugin.cpp
+)
 
 # check if ROS_DISTRO is foxy or humbles
 if($ENV{ROS_DISTRO} STREQUAL "humble")
@@ -48,26 +49,6 @@ ament_target_dependencies(odometry_bridge
 )
 
 rclcpp_components_register_nodes(odometry_bridge "odometry_bridge::OdometryBridge")
-
-add_executable(odometry_bridge_asnode
-  src/odometry_bridge.cpp
-  src/as_runnable.cpp)
-
-# check if ROS_DISTRO is foxy or humbles
-if($ENV{ROS_DISTRO} STREQUAL "humble")
-  target_link_libraries(odometry_bridge_asnode "${cpp_typesupport_target}")
-elseif($ENV{ROS_DISTRO} STREQUAL "foxy")
-  rosidl_target_interfaces(odometry_bridge_asnode
-    ${PROJECT_NAME} "rosidl_typesupport_cpp")
-endif()
-
-
-ament_target_dependencies(odometry_bridge_asnode
-  rclcpp
-  rclcpp_components
-  std_msgs
-  sensor_msgs
-)
 
 install(
   DIRECTORY include/
