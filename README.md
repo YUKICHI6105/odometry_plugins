@@ -2,7 +2,7 @@ odometry_pugins
 ====
 ## Description
 It is for ykc's odometory_board.
-It works on ros2 Humble Hawksbill and Foxy Fitzroy. (Using Foxy is not recommended.)
+It works on ros2 Lyrical, Humble Hawksbill and Foxy Fitzroy. (Using Foxy is not recommended.)
 Also, you should change new udev rule. See Install section.
 
 This supports only environment as 1 byte of 8 bits. (uint8_t == unsigned char)

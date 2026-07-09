@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.20)
 project(odometry_plugins)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -13,18 +13,14 @@ find_package(rclcpp REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
-find_package(rosidl_default_generators REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+if(POLICY CMP0167)
+  cmake_policy(SET CMP0167 NEW)
+endif()
 find_package(Boost REQUIRED COMPONENTS thread)
 include_directories(include ${Boost_INCLUDE_DIRS})
-
-
-# check if ROS_DISTRO is foxy or humble
-if($ENV{ROS_DISTRO} STREQUAL "humble")
-  ament_export_dependencies(rosidl_default_runtime)
-endif()
 
 
 add_library(odometry_bridge SHARED
@@ -32,20 +28,11 @@ add_library(odometry_bridge SHARED
   src/as_plugin.cpp
 )
 
-# check if ROS_DISTRO is foxy or humbles
-if($ENV{ROS_DISTRO} STREQUAL "humble")
-  target_link_libraries(odometry_bridge "${cpp_typesupport_target}")
-elseif($ENV{ROS_DISTRO} STREQUAL "foxy")
-  rosidl_target_interfaces(odometry_bridge
-    ${PROJECT_NAME} "rosidl_typesupport_cpp")
-endif()
-
-
-ament_target_dependencies(odometry_bridge
-  rclcpp
-  rclcpp_components
-  std_msgs
-  sensor_msgs
+target_link_libraries(odometry_bridge
+  rclcpp::rclcpp
+  rclcpp_components::component
+  std_msgs::std_msgs
+  sensor_msgs::sensor_msgs
 )
 
 rclcpp_components_register_nodes(odometry_bridge "odometry_bridge::OdometryBridge")
